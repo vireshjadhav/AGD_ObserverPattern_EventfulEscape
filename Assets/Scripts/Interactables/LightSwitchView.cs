@@ -8,14 +8,11 @@ public class LightSwitchView : MonoBehaviour, IInteractable
 
     private void Start() => currentState = SwitchState.Off;
 
-    public delegate void LightSwitchViewDelegate();
+    public delegate void LightSwitchViewDelegate();         //Signature
 
-    public LightSwitchViewDelegate lightSwitch;
+    public static LightSwitchViewDelegate lightSwitch;      //Instance
 
-    private void Awake()
-    {
-        lightSwitch = OnLightSwtichToggled;    
-    }
+    private void OnEnable() => lightSwitch += OnLightSwtichToggled;   
     public void Interact()
     {
         //Todo - Implement Interaction

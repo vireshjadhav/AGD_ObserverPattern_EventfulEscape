@@ -12,12 +12,10 @@ public class LightSwitchView : MonoBehaviour, IInteractable
 
     public static LightSwitchViewDelegate lightSwitch;      //Instance
 
-    private void OnEnable() => lightSwitch += OnLightSwtichToggled;   
-    public void Interact()
-    {
-        //Todo - Implement Interaction
-        lightSwitch.Invoke();
-    }
+    private void OnEnable() => lightSwitch += OnLightSwtichToggled;     //Subscribe
+
+    private void OnDisable() => lightSwitch -= OnLightSwtichToggled;    //Unsubscripe
+    public void Interact() => lightSwitch?.Invoke();
     private void toggleLights()
     {
         bool lights = false;

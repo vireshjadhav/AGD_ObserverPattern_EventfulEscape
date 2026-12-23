@@ -9,9 +9,17 @@ public class PlayerSanity : MonoBehaviour
     private PlayerController playerController;
 
 
-    private void OnEnable() => EventService.Instance.OnRatRush.AddListener(OnSupernaturalEvent);
+    private void OnEnable()
+    {
+        EventService.Instance.OnRatRush.AddListener(OnSupernaturalEvent);
+        EventService.Instance.OnSkullDrop.AddListener(OnSupernaturalEvent);
+    }
 
-    private void OnDisable()=> EventService.Instance.OnRatRush.RemoveListener(OnSupernaturalEvent);
+    private void OnDisable()
+    {
+        EventService.Instance.OnRatRush.RemoveListener(OnSupernaturalEvent);
+        EventService.Instance.OnSkullDrop.RemoveListener(OnSupernaturalEvent);
+    }
     private void Start()
     {
         maxSanity = sanityLevel;

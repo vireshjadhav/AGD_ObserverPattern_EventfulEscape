@@ -20,6 +20,7 @@ public class EventService
     public EventController OnSkullDrop { get; private set; }
     public EventController OnPlayerEscapedEvent { get; private set; }
     public EventController OnPlayerDeathEvent { get; private set; }
+    public EventController<int> OnPotionDrinkEvent { get; private set; } 
 
     public EventService()
     {
@@ -30,5 +31,6 @@ public class EventService
         OnSkullDrop = new EventController();
         OnPlayerEscapedEvent = new EventController();
         OnPlayerDeathEvent = new EventController();
+        OnPotionDrinkEvent = new EventController<int>();
     }
 }
